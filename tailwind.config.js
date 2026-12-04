@@ -1,0 +1,1 @@
+module.exports={content:['./app/**/*.{js,jsx}','./components/**/*.{js,jsx}'],theme:{extend:{colors:{cream:'#fff9e6',navy:'#12204a',sun:'#ffc72c',sunsoft:'#fff0b8',navy2:'#1b2d63',line:'#eadfba',mute:'#5b6585',peach:'#feecc8',aqua:'#6ceeff',sand:'#fbf3e3'},fontFamily:{sans:['var(--font-jakarta)','system-ui','sans-serif'],script:['var(--font-script)','cursive']}}}};

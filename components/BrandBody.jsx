@@ -1,0 +1,7 @@
+'use client';
+import {useState} from 'react';import Img from './ui/Img';import VideoCard from './VideoCard';
+// Everything about one brand: reels, ads, content (tabs appear only for the types that have items).
+export default function BrandBody({b,ui}){const tabs=b.sections.filter(s=>s.items.length),[t,setT]=useState(tabs[0]?.id),cur=tabs.find(s=>s.id===t)||tabs[0];
+if(!tabs.length)return <p className="py-10 text-center text-mute">{ui.empty}</p>;
+return(<div><div role="tablist" className="mb-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">{tabs.map(s=><button key={s.id} role="tab" aria-selected={s.id===cur.id} onClick={()=>setT(s.id)} className={`shrink-0 rounded-full border-2 px-4 py-2 text-xs font-extrabold tracking-wider transition duration-300 ${s.id===cur.id?'border-navy bg-navy text-white':'border-navy/20 hover:border-sun hover:bg-sunsoft'}`}>{s.label.toUpperCase()} ({s.items.length})</button>)}</div>
+<div key={cur.id} className="tab-in grid grid-cols-2 gap-3 md:grid-cols-3">{cur.kind==='video'?cur.items.map(v=><VideoCard key={v.src} v={v} ui={ui} sizes="(min-width:768px) 28vw,46vw"/>):cur.items.map(i=><a key={i.img} href={i.img} target="_blank" rel="noopener" aria-label={`${ui.openImage}: ${i.title}`} className="group relative block overflow-hidden rounded-2xl border border-line bg-white" style={{aspectRatio:i.ratio}}><Img src={i.img} alt={i.title} fill loading="lazy" sizes="(min-width:768px) 28vw,46vw" className="object-cover transition duration-700 group-hover:scale-105"/></a>)}</div></div>)}

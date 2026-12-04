@@ -1,0 +1,8 @@
+'use client';
+import {useState,useMemo} from 'react';import SecHead from './ui/SecHead';import Icon from './ui/Icon';import VideoCard from './VideoCard';import {ordCats} from '@/lib/categories';
+export default function Reels({c}){const r=c.reels,ui=c.ui,cats=useMemo(()=>['',...ordCats(r.categories,r.items.map(i=>i.cat))],[r]);
+const [f,setF]=useState(''),[n,setN]=useState(r.pageSize),list=f?r.items.filter(i=>i.cat===f):r.items,shown=list.slice(0,n),left=list.length-shown.length;
+return(<section id="reels" aria-labelledby="reels-h" className="mx-auto max-w-6xl px-5 py-14 md:py-20"><SecHead id="reels-h" label={r.label} title={r.title} sub={r.sub}/>
+<div role="group" aria-label={r.label} className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0">{cats.map(x=><button key={x||'all'} type="button" aria-pressed={x===f} onClick={()=>{setF(x);setN(r.pageSize)}} className={`chip shrink-0 !text-[11px] tracking-wider ${x===f?'!border-navy bg-navy text-white':'hover:border-sun hover:bg-sunsoft'}`}>{(x||ui.all).toUpperCase()} ({x?r.items.filter(i=>i.cat===x).length:r.items.length})</button>)}</div>
+<div key={f} className="tab-in grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">{shown.map(v=><VideoCard key={v.src} v={v} ui={ui} sizes="(min-width:1024px) 25vw,(min-width:768px) 33vw,50vw"/>)}</div>
+{list.length>r.pageSize&&<button type="button" aria-expanded={left===0} onClick={()=>left>0?setN(n+r.pageSize):setN(r.pageSize)} className="btn btn-line mt-8 w-full !rounded-full md:mx-auto md:flex md:w-72">{left>0?ui.showMore:ui.showLess}<Icon n="down" className={`h-4 w-4 transition ${left>0?'':'rotate-180'}`}/></button>}</section>)}

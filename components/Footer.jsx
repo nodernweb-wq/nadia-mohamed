@@ -1,0 +1,1 @@
+export default function Footer({c}){return(<footer className="bg-navy px-5 pb-12 pt-4 text-center text-[13px] font-bold text-white/45">© {new Date().getFullYear()} {c.site.name}. {c.footer.rights}</footer>)}

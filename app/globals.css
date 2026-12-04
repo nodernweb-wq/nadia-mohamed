@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{--nav:64px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{@apply bg-cream font-sans text-navy antialiased;overflow-x:hidden}
+
+@layer components{
+  .label{@apply text-[11px] font-extrabold uppercase tracking-[.14em] text-navy/80}
+  .title{@apply text-[1.9rem] font-extrabold leading-[1.15] tracking-tight text-navy md:text-5xl}
+  .title.is-dark{@apply text-white}
+  .hl{@apply mx-0.5 inline-block -rotate-1 rounded-[3px] bg-sun px-2 text-navy}
+  .hl-line{background:linear-gradient(#ffc72c,#ffc72c) 0 92%/100% 7px no-repeat}
+  .card{@apply rounded-[28px] border border-line bg-white shadow-[0_6px_22px_rgba(18,32,74,.07)] transition duration-300}
+  .btn{@apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-extrabold uppercase tracking-wide transition duration-300}
+  .btn-sun{@apply bg-sun text-navy hover:brightness-95}
+  .btn-navy{@apply rounded-2xl bg-navy py-3.5 text-white shadow-[4px_4px_0_0_#ffc72c] hover:-translate-y-0.5}
+  .chip{@apply inline-flex rounded-full bg-white px-4 py-1.5 text-[13px] font-bold text-navy shadow-[2px_2px_0_0_#12204a] transition duration-300 hover:-translate-y-0.5}
+  .filter{@apply shrink-0 rounded-full border border-line bg-white px-4 py-2 text-xs font-extrabold uppercase text-navy transition}
+  .filter[aria-pressed="true"],.filter.is-on{@apply border-navy bg-navy text-white}
+  .shot{@apply overflow-hidden rounded-2xl border-2 border-navy bg-white shadow-[4px_4px_0_0_#12204a]}
+}
+
+/* حركات */
+@keyframes fadeU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+.fade-u{opacity:0;animation:fadeU .6s ease forwards;animation-delay:var(--d,0s)}
+.fade-u.float{animation:fadeU .6s ease forwards,floaty 3.2s ease-in-out infinite}
+.photo-up{animation:fadeU .8s ease both}
+.nav-in{animation:fadeU .5s ease both}
+.dot{animation:pulseDot 1.6s ease-in-out infinite}
+.reveal{opacity:1}
+.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.fade-u,.photo-up,.nav-in,.float,.dot{animation:none!important;opacity:1!important}html{scroll-behavior:auto}}
+
+/* الروبوت المساعد */
+@keyframes robotIn{0%{opacity:0;transform:translateY(90px) scale(.5)}70%{opacity:1;transform:translateY(-6px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-28deg)}75%{transform:rotate(16deg)}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.guide-in{animation:robotIn .9s cubic-bezier(.2,.9,.3,1.2) .5s both}
+.guide-float{animation:floaty 3.4s ease-in-out 1.6s infinite}
+.guide-pop{animation:popIn .3s ease both}
+.r-blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.r-wave{animation:wave .9s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){.guide-in,.guide-float,.guide-pop,.r-blink,.r-wave{animation:none!important}}
+
+.guide-item{animation:popIn .28s ease both}
+@media (prefers-reduced-motion:reduce){.guide-item{animation:none!important}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{animation:marquee var(--dur,40s) linear infinite;will-change:transform}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none}}

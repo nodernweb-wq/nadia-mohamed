@@ -1,0 +1,2 @@
+import {getContent} from '@/lib/content';
+export default async function manifest(){const s=(await getContent()).site;return{name:s.name,short_name:s.name,description:s.description,start_url:'/',display:'standalone',background_color:'#fff9e6',theme_color:'#fff9e6',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}}

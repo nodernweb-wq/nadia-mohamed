@@ -1,0 +1,6 @@
+'use client';
+import {useState} from 'react';import Modal from './ui/Modal';import Icon from './ui/Icon';import BrandBody from './BrandBody';
+// لما تجيب اللوجوهات: ضيف b.logo (مسار الصورة) في الـ content لكل براند، ويظهر تلقائيًا فوق الاسم.
+export default function BrandsGrid({items,ui}){const [o,setO]=useState(null);
+return(<><ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">{items.map((b,i)=><li key={b.slug} className="reveal"><button type="button" onClick={()=>setO(i)} aria-haspopup="dialog" className="group flex w-full flex-col items-center gap-1.5 rounded-2xl border-2 border-navy bg-white px-3 py-4 shadow-[3px_3px_0_0_#12204a] transition duration-300 hover:-translate-y-1 hover:shadow-[5px_5px_0_0_#12204a]">{b.logo&&<img src={b.logo} alt="" loading="lazy" className="mb-1 h-10 w-auto max-w-[80%] object-contain"/>}<b className="text-[15px] font-extrabold text-navy">{b.name}</b><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-navy/55 transition group-hover:text-navy"><Icon n="eye" className="h-4 w-4"/>{ui.viewWork}</span></button></li>)}</ul>
+<Modal open={o!==null} onClose={()=>setO(null)} title={o!==null?items[o].name:''} closeLabel={ui.close}>{o!==null&&<BrandBody b={items[o]} ui={ui}/>}</Modal></>)}

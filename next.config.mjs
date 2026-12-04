@@ -1,0 +1,8 @@
+const dev=process.env.NODE_ENV!=='production';
+// دومين ملفات R2 العام (للصور والفيديوهات) — لازم يتحط في CSP
+let r2='';try{r2=process.env.NEXT_PUBLIC_R2_PUBLIC_URL?new URL(process.env.NEXT_PUBLIC_R2_PUBLIC_URL).origin:''}catch{}
+const csp=["default-src 'self'",`script-src 'self' 'unsafe-inline'${dev?" 'unsafe-eval'":''}`,"style-src 'self' 'unsafe-inline'",`img-src 'self' data: blob: ${r2}`.trim(),`media-src 'self' blob: ${r2}`.trim(),"font-src 'self' data:",`connect-src 'self' https://*.googleapis.com https://*.r2.cloudflarestorage.com${dev?' ws: wss:':''}`,"object-src 'none'","base-uri 'self'","form-action 'self'","frame-ancestors 'none'",...(dev?[]:['upgrade-insecure-requests'])].join('; ');
+const sec=[{key:'Content-Security-Policy',value:csp},{key:'X-Content-Type-Options',value:'nosniff'},{key:'X-Frame-Options',value:'DENY'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},{key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()'},{key:'Cross-Origin-Opener-Policy',value:'same-origin'},...(dev?[]:[{key:'Strict-Transport-Security',value:'max-age=63072000; includeSubDomains; preload'}])];
+const cache=[{key:'Cache-Control',value:'public, max-age=604800, stale-while-revalidate=86400'}];
+export default {poweredByHeader:false,compress:true,reactStrictMode:true,serverExternalPackages:['firebase-admin'],images:{formats:['image/avif','image/webp'],minimumCacheTTL:31536000},
+async headers(){return[{source:'/:path*',headers:sec},...['images','brands','reels','designs','docs'].map(d=>({source:`/${d}/:p*`,headers:cache}))]}};

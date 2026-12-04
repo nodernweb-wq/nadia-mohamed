@@ -1,0 +1,8 @@
+'use client';
+import {useEffect,useRef} from 'react';
+// Generic modal (native <dialog>): Esc / backdrop click / ✕ close it. Fullscreen on phones, centered card from 640px up.
+export default function Modal({open,onClose,title,closeLabel,wide=false,children}){const r=useRef(null);
+useEffect(()=>{const d=r.current;if(!d)return;if(open&&!d.open)d.showModal();if(!open&&d.open)d.close();document.documentElement.style.overflow=open?'hidden':'';return()=>{document.documentElement.style.overflow=''}},[open]);
+return(<dialog ref={r} onClose={onClose} onClick={e=>e.target===r.current&&onClose()} aria-label={title} className={`modal m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-cream p-0 text-navy open:flex sm:m-auto sm:h-auto sm:max-h-[92dvh] sm:w-[94vw] sm:rounded-3xl sm:border-2 sm:border-navy ${wide?'sm:max-w-[1120px]':'sm:max-w-[900px]'}`}>
+<div className="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-white px-4 py-3 sm:gap-4 sm:px-5 sm:py-4"><h3 className="min-w-0 line-clamp-2 break-words text-base font-extrabold leading-tight sm:text-lg md:text-xl">{title}</h3><button type="button" onClick={onClose} aria-label={closeLabel} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-white transition hover:bg-sun hover:text-navy">✕</button></div>
+<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:p-5 md:p-6">{open&&children}</div></dialog>)}
