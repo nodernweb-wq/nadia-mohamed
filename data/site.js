@@ -1,6 +1,12 @@
 import { BURGER_PLAN } from "./burger-plan.js";
 import { ADS_PLAN } from "./ads-plan.js";
-import { STRATEGY } from "./strategy-plan.js";
+import { STRATEGY as BASE_STRATEGY } from "./strategy-plan.js";
+import { ADS_STRATEGY } from "./ads-strategy.js";
+const STRATEGY = {
+  ...BASE_STRATEGY,
+  tabs: { ...BASE_STRATEGY.tabs, adsStrategy: "Ads strategy" },
+  adsStrategy: ADS_STRATEGY,
+};
 // ════════════════════════════════════════════════════════════════
 //  SINGLE SOURCE OF TRUTH — every text, link, list, number and media path of the site lives here.
 //  Components contain NO content. (Later: replace lib/content.js to read this shape from a dashboard/DB.)
@@ -22,34 +28,6 @@ const imgs = (dir, n, title, ratio = "4/5", more = {}) =>
     ratio,
     ...more,
   }));
-// Brand → public/brands/<slug>/reels/1.mp4 + 1.webp (poster) · ads/1.webp · content/1.webp   (counts: reels, ads, content)
-const brand = (name, slug, reels = 0, ads = 0, content = 0) => ({
-  name,
-  slug,
-  sections: [
-    {
-      id: "reels",
-      label: "Reels",
-      kind: "video",
-      items: vids(`/brands/${slug}/reels`, reels, {
-        title: `${name} reel`,
-        tag: name,
-      }),
-    },
-    {
-      id: "ads",
-      label: "Ads",
-      kind: "image",
-      items: imgs(`/brands/${slug}/ads`, ads, `${name} ad`),
-    },
-    {
-      id: "content",
-      label: "Content",
-      kind: "image",
-      items: imgs(`/brands/${slug}/content`, content, `${name} content`),
-    },
-  ],
-});
 const REEL_SETS = [
   { cat: "UGC", n: 4 },
   { cat: "Brand Stories", n: 4 },
@@ -226,22 +204,11 @@ export const CONTENT = {
   brands: {
     label: "COLLABORATIONS",
     title: ["Brands I've ", "Worked With", ""],
+    // اللوجو بيترفع من الداشبورد (البراندات). بدون لوجو بيظهر اسم البراند.
     items: [
-      brand("Waselah", "waselah"),
-      brand("By Hanadi", "by-hanadi"),
-      brand("Shocks", "shocks"),
-      brand("Fresh", "fresh"),
-      brand("BNB", "bnb"),
-      brand("Colori", "colori"),
-      brand("Bull Brand", "bull-brand"),
-      brand("Shuthy", "shuthy"),
-      brand("Javid Bek", "javid-bek"),
-      brand("Dalet Qahwa", "dalet-qahwa"),
-      brand("HRX", "hrx"),
-      brand("Excellence Blend", "excellence-blend"),
-      brand("Edraak", "edraak"),
-      brand("Hub Furniture", "hub-furniture"),
-    ],
+      "Waselah", "By Hanadi", "Shocks", "Fresh", "BNB", "Colori", "Bull Brand",
+      "Shuthy", "Javid Bek", "Dalet Qahwa", "HRX", "Excellence Blend", "Edraak", "Hub Furniture",
+    ].map((name) => ({ name, logo: "" })),
   },
   reels: {
     label: "REELS & VIDEO",
@@ -303,20 +270,14 @@ export const CONTENT = {
     icon: "network",
     text: "The full content structure behind every campaign.",
     btn: "VIEW STRUCTURE",
-    modal: {
-      title: "How I structure content",
-      text: "",
-      ratio: "4/3",
-      images: imgs("/docs/structure/main", 3, "Content structure", "4/3"),
-    },
-    link: { href: "https://رابط-العميلة-هنا", label: "افتحي هيكلة المحتوى" },
+    link: { href: "https://رابط-العميلة-هنا" }, // الصقي رابط الهيكلة هنا أو من الداشبورد
   },
   ads: {
     id: "ads",
     label: "PAID ADS",
     title: ["Ads built to bring ", "real", " conversations"],
     icon: "chart",
-    text: "Meta Ads testing plan: audiences, budget and funnel strategy.",
+    text: "Meta Ads testing plan: budget, audiences and ad set setup.",
     stats: [
       { v: "4", l: "Ad Sets" },
       { v: "EGP 8,000", l: "Testing Budget" },
