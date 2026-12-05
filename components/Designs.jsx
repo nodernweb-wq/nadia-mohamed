@@ -5,6 +5,7 @@ import Icon from "./ui/Icon";
 import Img from "./ui/Img";
 import Modal from "./ui/Modal";
 import { ordCats } from "@/lib/categories";
+import { safeRatio } from "@/lib/ratio";
 export default function Designs({ c }) {
   const d = c.designs,
     ui = c.ui,
@@ -56,7 +57,7 @@ export default function Designs({ c }) {
             >
               <span
                 className="relative block overflow-hidden rounded-2xl border border-line bg-white"
-                style={{ aspectRatio: i.ratio }}
+                style={{ aspectRatio: safeRatio(i.ratio) }}
               >
                 <Img
                   src={i.img}
@@ -99,7 +100,7 @@ export default function Designs({ c }) {
         {o && (
           <div
             className="relative mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-white"
-            style={{ aspectRatio: o.ratio }}
+            style={{ aspectRatio: safeRatio(o.ratio, 0.3, 3) }}
           >
             <Img
               src={o.img}
